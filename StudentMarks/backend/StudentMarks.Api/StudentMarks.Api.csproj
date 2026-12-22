@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- F5 starts the React page and opens it -->
+  <PropertyGroup>
+    <SpaRoot>..\..\frontend\</SpaRoot>
+    <SpaProxyServerUrl>http://localhost:5173</SpaProxyServerUrl>
+    <SpaProxyLaunchCommand>cmd.exe /c start-dev.cmd</SpaProxyLaunchCommand>
+    <SpaProxyTimeoutInSeconds>300</SpaProxyTimeoutInSeconds>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference
+      Include="Microsoft.AspNetCore.SpaProxy"
+      Version="10.0.16" />
+    <PackageReference
+      Include="Microsoft.Data.SqlClient"
+      Version="6.1.8" />
+  </ItemGroup>
+
+</Project>

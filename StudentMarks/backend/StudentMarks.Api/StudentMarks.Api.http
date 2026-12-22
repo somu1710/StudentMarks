@@ -1,0 +1,47 @@
+@host = http://localhost:5080
+
+### Without login (401)
+GET {{host}}/api/students/1001
+
+### Wrong password (401)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "teacher",
+  "password": "wrong"
+}
+
+### Login
+# Copy the StudentMarks.Auth cookie from the
+# Set-Cookie response header into @cookie below.
+# Sample passwords are in database/Setup.sql.
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "teacher",
+  "password": "type-the-password-here"
+}
+
+@cookie = StudentMarks.Auth=paste-here
+
+### Get one student (after login)
+GET {{host}}/api/students/1001
+Cookie: {{cookie}}
+
+### Update marks (teacher only)
+# 1011 to 1020 need "biology" instead of
+# "computerScience".
+PUT {{host}}/api/students/1001/marks
+Content-Type: application/json
+Cookie: {{cookie}}
+
+{
+  "tamil": 88,
+  "english": 76,
+  "maths": 95,
+  "physics": 89,
+  "chemistry": 84,
+  "computerScience": 97
+}
