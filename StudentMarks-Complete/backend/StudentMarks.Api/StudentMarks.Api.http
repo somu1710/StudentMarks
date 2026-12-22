@@ -1,0 +1,49 @@
+# Practice with a JWT. Click "Send request".
+
+@host = http://localhost:5080
+
+### 1. Without login (401)
+GET {{host}}/api/students
+
+### 2. Get a token
+# The sample passwords are in database/Setup.sql.
+POST {{host}}/api/auth/token
+Content-Type: application/json
+
+{
+  "userName": "teacher",
+  "password": "type-the-password-here"
+}
+
+### Copy "token" from the answer to this line
+@token = paste-here
+
+### 3. Class list, page 2
+GET {{host}}/api/students?page=2
+Authorization: Bearer {{token}}
+
+### 4. Failed students, highest total first
+GET {{host}}/api/students?result=fail&sort=total
+Authorization: Bearer {{token}}
+
+### 5. One student
+GET {{host}}/api/students/1001
+Authorization: Bearer {{token}}
+
+### 6. Dashboard
+GET {{host}}/api/dashboard
+Authorization: Bearer {{token}}
+
+### 7. Wrong subject for the group (400)
+PUT {{host}}/api/students/1011/marks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "tamil": 90,
+  "english": 90,
+  "maths": 90,
+  "physics": 90,
+  "chemistry": 90,
+  "computerScience": 90
+}
