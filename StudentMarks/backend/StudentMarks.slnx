@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../frontend/StudentMarks.Web.esproj">
+    <Build />
+  </Project>
+  <Project Path="StudentMarks.Api/StudentMarks.Api.csproj" />
+</Solution>
